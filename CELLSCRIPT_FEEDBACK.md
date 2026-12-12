@@ -39,3 +39,7 @@ Local compiler `5ee88b677` removes that projection. Metadata schema 80 requires 
 ## Signed deployment follow-up · 2026-12-12
 
 The [node replay](docs/SIGNED_NODE.md) reproduced the output diagnostic gap at compiler `1f465296` in both trials. Changing the final recipient, mutating the first payload or transferring one shannon to the sponsor gave Rust exit 64 and translated exit 5 in the group starting at input 1. All six paired controls rejected. The missing-client, configuration and proof checks retained their expected verifier exits. Keep the existing high-priority Lock diagnostic candidate open. Never weaken the rejection to recover an error number.
+
+## Witness layout and signing coverage · Integration review
+
+With compiler `1f465296` and the [pinned reference](upstream.rev) run `cargo test --locked --test witness` after preparing the project. The [inventory](docs/witness.json) covers 16 application transactions and 24 slots, including 0 extras. The paired layouts, Lock and Type group positions and archived fingerprints pass. The branch-specific [witness policy](docs/WITNESS.md) lists signing and trust boundaries. The tests concern this corpus. Generic read coverage, conflicting writers and the signing order for new combinations still need review. Record any divergence with the exact upstream payload, reader, signing transcript and independent replay before assigning a compiler regression.

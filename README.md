@@ -22,6 +22,8 @@ Until such an arrangement is established, this repository remains an independent
 
 ## What runs today
 
+[Witness handling and review](docs/WITNESS.md) · [Recorded layouts](docs/witness.json)
+
 [BTC time Lock](time-lock/src/main.cell) · [Proof delegation](verifier/src/main.rs) · [Paired results and boundaries](docs/TIME_LOCK.md) · [Predicate study](docs/EQUIVALENCE.md) · [Feedback](CELLSCRIPT_FEEDBACK.md)
 
 The Lock checks same-index outputs and invokes the original Bitcoin proof library. The [signed node trials](docs/SIGNED_NODE.md) also bind two fixed client snapshots to native Type IDs and verify the final recipient spends. Live client synchronization and the separate RGB++ commitment Lock remain open.
