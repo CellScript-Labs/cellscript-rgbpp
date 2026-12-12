@@ -25,4 +25,4 @@ Five accepts cover both genuine vectors, a shifted group, two group inputs and a
 
 Totals include EXEC when reached. Successful cases cost 9.35% more cycles in aggregate. The two code Cells occupy 995 fewer CKB under the stated assumptions. The configuration Cell is separate on both sides. Memory is per generation because EXEC replaces the VM. Counting nonblank physical lines excluding full-line comments gives 102 in the reference entry and 53 plus 23 in the two translated entries. This excludes shared dependencies and packaging.
 
-These results cover BTC time Lock fixtures only. They leave the RGB++ commitment Lock, sustained light-client operation, node inclusion and both composition assurance modes open.
+These results cover BTC time Lock fixtures only. They leave the RGB++ commitment Lock, sustained light-client operation, and both composition assurance modes open. Separate [signed node trials](SIGNED_NODE.md) cover committed spends against fixed snapshots.

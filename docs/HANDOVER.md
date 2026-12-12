@@ -11,3 +11,7 @@
 Select the verified Bitcoin result before producing a receiver output. Bind the same-index constraint and all preserved fields to a single output. A second transaction must consume a newly created Cell if further trading is required.
 
 This is a design constraint for future ProtocolBundle and Recipe replay. No signed bundle or cross-protocol composition is claimed.
+
+## Signed evidence
+
+Reproduce the [paired deployments](SIGNED_NODE.md) with `./scripts/node.sh`. Keep the shared Type ID snapshot assumption and separate proof verifier visible in any comparison or handover.

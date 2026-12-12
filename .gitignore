@@ -3,3 +3,5 @@
 /src/.cell/
 /time-lock/.cell/
 /verifier/target/
+
+/node/target/
