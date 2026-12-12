@@ -1,5 +1,15 @@
 # CellScript feedback · RGB++
 
+## Proof and wallet placement · High · Verified boundary
+
+Run [the two-mode replay](research/mixed-bundle/) at `c4a998a86`. The 1,470 and 1,294 byte proof tables remain at 1 while the sponsor signs at 0. In the two-asset case a zero-byte slot remains at 2. Reconstruct the original proof and check its recorded digest before assigning any packing commitment. Both modes reject five stale commitments per run. The mock client under Type ID and external proof delegate stay explicit.
+
+Both saved deployments and the independent local rerun preserve the authorization bytes. Binding a physical position and preserving the old proof leave foreign verification with the actual deployed programs. Keep #144 and #145 scoped to explicit placement and coverage.
+
+## CLI digest deprecation · Low · Reproduced on the public dependency
+
+The receipt build in `research/mixed-bundle/verify.sh` with the pinned public tool dependency `1f465296` emits a deprecation warning at `src/cli/commands.rs:1402` for `GenericArray::as_slice`. Both builds and receipt checks succeed. Use a slice reference directly when updating this CLI check and retain the existing digest test.
+
 ## Dynamic EXEC index in proof summaries · Medium · Open
 
 With compiler 1f465296 run ./scripts/check.sh and search target/artifacts/time-lock.elf.meta.json for exec-process-replacement. The summary names CellDep#0 even though the [Lock](time-lock/src/main.cell) searches by data hash. In the first [successful row](docs/time-lock.json) the code is at index 0 and the verified delegate executes at index 4. The expected summary preserves a dynamic index. Expose the index expression or label the operand dynamic. This is a reporting issue shared with [Fiber](https://github.com/CellScript-Labs/cellscript-fiber/blob/main/CELLSCRIPT_FEEDBACK.md).

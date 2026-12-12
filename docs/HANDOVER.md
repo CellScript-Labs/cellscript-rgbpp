@@ -10,7 +10,7 @@
 
 Select the verified Bitcoin result before producing a receiver output. Bind the same-index constraint and all preserved fields to a single output. A second transaction must consume a newly created Cell if further trading is required.
 
-This is a design constraint for future ProtocolBundle and Recipe replay. No signed bundle or cross-protocol composition is claimed.
+[The two-mode replay](../research/mixed-bundle/) binds the selected signed transactions on two deployments. A direct pairing between the translated SPV client and the RGB++ time Lock still requires a separate identity and proof review.
 
 ## Signed evidence
 

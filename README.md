@@ -2,6 +2,8 @@
 
 [Native reimplementation and interoperability](docs/NATIVE.md) · New deployments prioritize equivalent authority, business outcomes and asset flows. Existing clients and Cells retain their protocol-specific requirements.
 
+**[Signed time Lock releases in both ProtocolBundle modes](research/mixed-bundle/)** · Two release layouts reproduced byte for byte on two local deployments. Bitcoin verification retains its pinned external code.
+
 **Experimental research.** BTC time Lock with 15 paired CKB-VM cases, 7 isolated predicate cases and a pinned Rust proof verifier. Do not use these artifacts to control funds.
 
 **[0.40 Failure ABI experiment](research/failure-abi/)** · 15/15 paired verdicts and numeric exits agree, including 10 rejections. The public baseline below remains pinned for independent reproduction.
