@@ -1,5 +1,7 @@
 # RGB++ evidence · 2026-12-12
 
+This page covers the original isolated Type predicate. See [BTC time Lock](TIME_LOCK.md) for the paired experiment.
+
 ## Reference and coverage
 
 [Upstream revision](https://github.com/RGBPlusPlus/rgbpp/tree/0c30420bab9e3ce3b7008bcac3cf254adc20df42) · [Entry source](https://github.com/RGBPlusPlus/rgbpp/blob/0c30420bab9e3ce3b7008bcac3cf254adc20df42/contracts/btc-time-lock/src/main.rs) · [Entry history](https://github.com/RGBPlusPlus/rgbpp/commits/0c30420bab9e3ce3b7008bcac3cf254adc20df42/contracts/btc-time-lock/src/main.rs)

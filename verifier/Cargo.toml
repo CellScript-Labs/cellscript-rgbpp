@@ -1,0 +1,17 @@
+[workspace]
+
+[package]
+name = "rgbpp-proof-delegate"
+edition = "2021"
+version = "0.1.0"
+license = "MIT"
+publish = false
+
+[dependencies]
+ckb-std = "=0.15.1"
+rgbpp-core = { path = "../.deps/rgbpp/crates/core", default-features = false }
+
+[profile.release]
+overflow-checks = true
+strip = true
+codegen-units = 1

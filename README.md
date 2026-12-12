@@ -1,6 +1,6 @@
 # RGB++ in CellScript
 
-**Experimental research.** A partial translation with 7 CellScript CKB-VM scenarios. Paired original-binary replay is outstanding. Do not use these artifacts to control funds.
+**Experimental research.** BTC time Lock with 15 paired CKB-VM cases, 7 isolated predicate cases and a pinned Rust proof verifier. Do not use these artifacts to control funds.
 
 | Reference | Identity |
 | --- | --- |
@@ -22,18 +22,16 @@ Until such an arrangement is established, this repository remains an independent
 
 ## What runs today
 
-The BTC time-lock output rule preserves capacity, optional Type identity and data hash at the same transaction index while changing the Lock to the selected recipient. The experiment uses one indexed pair and a projected recipient hash in raw witness zero.
+[BTC time Lock](time-lock/src/main.cell) · [Proof delegation](verifier/src/main.rs) · [Paired results and boundaries](docs/TIME_LOCK.md) · [Predicate study](docs/EQUIVALENCE.md) · [Feedback](CELLSCRIPT_FEEDBACK.md)
 
-[CellScript source](src/main.cell) · [Original entry](https://github.com/RGBPlusPlus/rgbpp/blob/0c30420bab9e3ce3b7008bcac3cf254adc20df42/contracts/btc-time-lock/src/main.rs) · [Evidence and limits](docs/EQUIVALENCE.md) · [CellScript feedback](CELLSCRIPT_FEEDBACK.md)
-
-The original compares a complete recipient Script from the Lock args. This fixture supplies its hash and runs a Type predicate. It does not establish recipient provenance, Bitcoin confirmations, SPV proof validity, multi-input indexing, RGB++ commitment construction or the time-lock release.
+The Lock checks same-index outputs and invokes the original Bitcoin proof library. The client Type identity is synthetic. The separate RGB++ commitment Lock and a signed node lifecycle remain open.
 
 ## Reproduce
 
-On Linux x86-64, install Git, Bash, Rust via rustup, a C toolchain and standard build tools. The first run needs network access.
+On Linux x86-64, install Git, Bash, Rust via rustup, curl, xz, Clang, LLVM tools and standard build tools. The first run needs network access.
 
 ```bash
-rustup toolchain install 1.97.1 --profile minimal
+rustup toolchain install 1.97.1 --profile minimal --target riscv64imac-unknown-none-elf
 ./scripts/check.sh
 ```
 

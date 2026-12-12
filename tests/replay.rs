@@ -154,3 +154,6 @@ fn scenarios() -> Vec<Case> {
         Case { before: vec![], after: vec![], ..transfer("empty data preserved", true) },
     ]
 }
+
+#[path = "support/time_lock.rs"]
+mod time_lock;

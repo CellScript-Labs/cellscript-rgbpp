@@ -6,4 +6,4 @@ RGB++ is the work of RGBPlusPlus contributors, including jjy and Hanssen. See [t
 
 The test harness imports the pinned compiler's measurement and memory observer code under the [CellScript Core Team MIT notice](licenses/CellScript-MIT). The experiment does not redistribute the upstream contract source or binaries.
 
-Rust contracts share RGB++ core code and Molecule schemas. The pinned project also references ckb-c-stdlib and an SPV verifier. Their binary identities and inclusion evidence are outside this test.
+Rust contracts share RGB++ core code and Molecule schemas. The pinned project also references ckb-c-stdlib and an SPV verifier. The BTC time Lock experiment builds the proof library locally. Consult its upstream terms before any redistribution.

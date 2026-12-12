@@ -1,0 +1,16 @@
+version = 5
+schema = "cellscript-lock-v0.30-single-package-coordinate-v1"
+resolver_model = "single-package-coordinate-v1"
+
+[package]
+edition = "2027"
+name = "rgbpp-time-lock"
+version = "0.1.0"
+source_hash = "90aa51933f7078d1798d257827d15af4ee18ea47aed8eb1007dd4a14ecb3fcf2"
+compiler_requirement = "=0.33.0-alpha.2"
+resolver_compiler_version = "0.33.0-alpha.2"
+
+[root]
+manifest_digest = "sha256:a925891add5ec09d220a210fa2d2f79c1fb218ad322f5613734564b20709bdae"
+
+[dependencies]

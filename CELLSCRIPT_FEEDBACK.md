@@ -1,10 +1,8 @@
 # CellScript feedback · RGB++
 
-## Evidence boundary · High · Open
+## Dynamic EXEC index in proof summaries · Medium · Open
 
-Run `./scripts/check.sh` and examine the [7 selected cases](docs/measurements.json). The independent checker accepts this artifact. The acceptance target also requires the complete original ABI, paired transactions, both assurance modes and a signed node replay. The original compares a complete recipient Script from the Lock args. This fixture supplies its hash and runs a Type predicate. It does not establish recipient provenance, Bitcoin confirmations, SPV proof validity, multi-input indexing, RGB++ commitment construction or the time-lock release.
-
-Track these as integration gaps. No compiler defect is inferred from an unfinished protocol. Resolve them with generic role and witness bindings and compare against actual reference executions. Record each compiler change separately from the protocol revision.
+With compiler 1f465296 run ./scripts/check.sh and search target/artifacts/time-lock.elf.meta.json for exec-process-replacement. The summary names CellDep#0 even though the [Lock](time-lock/src/main.cell) searches by data hash. In the first [successful row](docs/time-lock.json) the code is at index 0 and the verified delegate executes at index 4. The expected summary preserves a dynamic index. Expose the index expression or label the operand dynamic. This is a reporting issue shared with [Fiber](https://github.com/CellScript-Labs/cellscript-fiber/blob/main/CELLSCRIPT_FEEDBACK.md).
 
 ## Native library feature selection · High · Open
 

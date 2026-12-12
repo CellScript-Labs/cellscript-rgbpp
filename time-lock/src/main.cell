@@ -1,0 +1,57 @@
+module rgbpp::btc_time_lock;
+
+// Embedded Script followed by after (u32) and Bitcoin txid (32 bytes).
+private fn word(offset: u64) -> u64 {
+    let mut x: u64 = 0;
+    for i in 0..4 {
+        x = x * 256 + ckb::cell_lock_u8(source::group_input(0), 53 + offset + 3 - i);
+    }
+    return x;
+}
+
+public lock unlock() {
+    let first = source::group_input(0);
+    let total = ckb::cell_lock_size(first);
+    require total >= 158;
+    require word(0) == total - 53;
+    require word(4) == 16;
+    require word(8) == total - 89;
+    require word(12) == total - 85;
+    let recipient_size = total - 105;
+
+    let current = ckb::current_script_hash();
+    let inputs = ckb::cell_count(source::input(0));
+    for index in 0..inputs {
+        let before = source::input(index);
+        if ckb::cell_lock_hash(before) == current {
+            let after = source::output(index);
+            require ckb::cell_lock_size(after) == recipient_size;
+            for i in 0..recipient_size {
+                require ckb::cell_lock_u8(first, 69 + i) == ckb::cell_lock_u8(after, i);
+            }
+            require ckb::cell_capacity(after) == ckb::cell_capacity(before);
+            require ckb::cell_has_type(before) == ckb::cell_has_type(after);
+            if ckb::cell_has_type(before) {
+                let length = ckb::cell_type_size(before);
+                require ckb::cell_type_size(after) == length;
+                for i in 0..length {
+                    require ckb::cell_type_u8(before, i) == ckb::cell_type_u8(after, i);
+                }
+            }
+            require ckb::cell_data_hash_field(before) == ckb::cell_data_hash_field(after);
+        }
+    }
+    let verifier = Hash::from_bytes(b"\x6c\xe7\x8c\x24\xc0\x83\xd6\x97\x22\xc5\xb3\x80\x09\xd2\x9d\xfc\x80\x46\x45\x3b\xaa\x55\x45\x05\xf5\xfb\x10\x80\xcf\x06\x97\x42");
+    let count = ckb::cell_count(source::cell_dep(0));
+    let mut position = count;
+    for index in 0..count {
+        if ckb::cell_data_hash_field(source::cell_dep(index)) == verifier {
+            position = index;
+            break;
+        }
+    }
+    require position < count;
+    ckb::trusted_exec_cell_dep_u8_args(position, Hash::from_bytes(b"\x6c\xe7\x8c\x24\xc0\x83\xd6\x97\x22\xc5\xb3\x80\x09\xd2\x9d\xfc\x80\x46\x45\x3b\xaa\x55\x45\x05\xf5\xfb\x10\x80\xcf\x06\x97\x42"), 1, 49, 0, 0, 0);
+    require false;
+    true
+}
