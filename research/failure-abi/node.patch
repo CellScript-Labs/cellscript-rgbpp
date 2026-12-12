@@ -1,0 +1,12 @@
+diff --git a/node/src/main.rs b/node/src/main.rs
+--- a/node/src/main.rs
++++ b/node/src/main.rs
+@@ -230 +230 @@
+-        let mismatch = if translated { 5 } else { 64 };
++        let mismatch = 64;
+diff --git a/node/src/receipts.rs b/node/src/receipts.rs
+--- a/node/src/receipts.rs
++++ b/node/src/receipts.rs
+@@ -189 +189 @@
+-            let mismatch = if translated { 5 } else { 64 };
++            let mismatch = 64;

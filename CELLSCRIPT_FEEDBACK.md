@@ -51,3 +51,11 @@ With [the pinned compiler](compiler.rev) at `1f465296`, run `cargo test --locked
 The [SDK signing evidence](https://github.com/CellScript-Labs/CellScript/blob/1f465296582894c0269e890a6fd05c8f9fc1e1b8/crates/cellscript-ckb-adapter/src/protocol_bundle.rs#L1170) requires a canonical `WitnessArgs` at each position. In [the local corpus](docs/witness.json), 12 of 16 application transactions round-trip all slots through that codec. The [test](tests/witness.rs) verifies 20 standard tables, 4 raw empty slots and 0 other payloads outside the table codec. The decoder check measures representation only. The [signed study](docs/SIGNED_NODE.md) checks execution.
 
 The [shared issue candidate](https://github.com/CellScript-Labs/cellscript-cobuild/blob/0575c0b5878ed6d2aad435c703999e1086f2e93c/docs/ISSUE_RAW_WITNESSES.md) proposes explicit encoding and byte ownership before signing. Keep the current checks on standard tables and require every unassigned byte to stay fixed. Do not infer a protocol from a decoding failure.
+
+## 0.40 follow-up · observable rejection order
+
+**High impact for protocol compatibility.** The public compiler `1f465296582894c0269e890a6fd05c8f9fc1e1b8` preserved the decision but lost the expected exit in 5 of 10 rejected cases. Replaying the unannotated source on the immediate control and development builds retained those failures. The [mapped trial](research/failure-abi/) on `788968d6f1bdc04d3e7ba85af533309e0ecf8112` restores all 15 selected exits. The upstream programs and fixtures remain pinned. This is an opt-in result for [CellScript #143](https://github.com/CellScript-Labs/CellScript/issues/143).
+
+Reassign the locked capacity in a valid release. Keep the mismatch on the parent side of the process boundary and retain the negative case for an absent dependency.
+
+**Performance and maintenance.** The byte length, cycles in both outcome classes, peak stack and touched bytes match the control. The executable hash changes. A deployment must still bind the new identity. Keep the byte-length and cycle comparison in regression coverage. Use the [commands and raw data](research/failure-abi/README.md) to repeat the comparison. The ordinary build cannot run the development comparison until its compiler is available independently.

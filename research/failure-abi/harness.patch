@@ -1,0 +1,38 @@
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -302,0 +303 @@
++ "base64 0.22.1",
+diff --git a/src/main.rs b/src/main.rs
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -36,0 +37,24 @@
++        // Bind the selected evidence to independently checked ELF sidecars.
++        let trial: serde_json::Value = serde_json::from_str(include_str!("../docs/failure-report.json")).unwrap();
++        if let Some(entry) = trial["entries"].get(name) {
++            assert_eq!(strict.issue_count, 0, "{name}");
++            let md = serde_json::to_value(&program.metadata).unwrap();
++            let surface = md["actions"].get(0).unwrap_or(&md["locks"][0]);
++            assert_eq!(surface["effects"], entry["mapped_effects"]);
++            assert_eq!(md["typed_semantics"]["failure_abi"], entry["failure_abi"]);
++            let proofs = md["runtime"]["proof_plan"].as_array().unwrap();
++            assert_eq!(entry["mapped_proof_records"], proofs.len());
++            let failures = proofs.iter().filter(|p| p["category"] == "failure-abi").collect::<Vec<_>>();
++            assert_eq!(entry["mapped_failure_proofs"], failures.len());
++            for proof in failures {
++                assert_eq!(proof["status"], "checked");
++                assert_eq!(proof["evidence_tier"], "checked-runtime");
++                assert!(entry["failure_abi"]["assignments"].as_array().unwrap().iter().any(|a| {
++                    let identity = ["module", "declaration", "variant"].map(|key| a[key].as_str().unwrap()).join("::");
++                    proof["feature"] == identity && proof["name"].as_str().unwrap().ends_with(&format!("={}", a["exit"]))
++                }));
++            }
++            let digest = hex::encode(Sha256::digest(&program.artifact_bytes));
++            assert!(trial["samples"].as_array().unwrap().iter().any(|s| s["entry"] == name && s["mapped"]["elf_sha256"] == digest));
++        }
++
+diff --git a/tests/support/time_lock.rs b/tests/support/time_lock.rs
+--- a/tests/support/time_lock.rs
++++ b/tests/support/time_lock.rs
+@@ -167,0 +168 @@
++        assert_eq!(b["exit"], a["exit"], "{change:?}");

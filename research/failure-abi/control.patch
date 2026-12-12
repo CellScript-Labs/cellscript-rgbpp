@@ -1,0 +1,5 @@
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -302,0 +303 @@
++ "base64 0.22.1",

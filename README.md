@@ -2,6 +2,8 @@
 
 **Experimental research.** BTC time Lock with 15 paired CKB-VM cases, 7 isolated predicate cases and a pinned Rust proof verifier. Do not use these artifacts to control funds.
 
+**[0.40 Failure ABI experiment](research/failure-abi/)** · 15/15 paired verdicts and numeric exits agree, including 10 rejections. The public baseline below remains pinned for independent reproduction.
+
 | Reference | Identity |
 | --- | --- |
 | Original project | [RGBPlusPlus/rgbpp](https://github.com/RGBPlusPlus/rgbpp) at [`0c30420bab9e3ce3b7008bcac3cf254adc20df42`](https://github.com/RGBPlusPlus/rgbpp/tree/0c30420bab9e3ce3b7008bcac3cf254adc20df42) |

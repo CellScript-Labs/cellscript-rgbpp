@@ -1,0 +1,252 @@
+{
+  "schema": "grand-translation-failure-abi-extension-v1",
+  "baseline": "7ab308c650ae726cdc3085a0fe9597b3ddc699ac",
+  "upstream": "0c30420bab9e3ce3b7008bcac3cf254adc20df42",
+  "historical_compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "control_compiler": "72c1bc7fa3f55c1218201bde1395682c7289fad6",
+  "compiler": "788968d6f1bdc04d3e7ba85af533309e0ecf8112",
+  "equivalence_proven": false,
+  "entries": {
+    "time-lock": {
+      "source": "time-lock/src/main.cell",
+      "control_source": {
+        "sha256": "0fe15f1621cfdda554f5c9fc705b8ef2248e09bb5acbbcb0dfb21cf940d7cdfa",
+        "physical_lines": 57,
+        "source_bytes": 2360
+      },
+      "mapped_source": {
+        "sha256": "4269c20642487cfdf3ed04100513b3e1388ffd920e23ede7034fa2a5f2e751ec",
+        "physical_lines": 61,
+        "source_bytes": 2679
+      },
+      "control_effects": {
+        "context_reads": [
+          {
+            "source": {
+              "kind": "cell-dep"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "cell-dep"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "current-script"
+            },
+            "access": "script"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "capacity"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "type-script"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "capacity"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "type-script"
+          }
+        ],
+        "lifecycle_ops": [],
+        "process_ops": [
+          "exec"
+        ]
+      },
+      "mapped_effects": {
+        "context_reads": [
+          {
+            "source": {
+              "kind": "cell-dep"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "cell-dep"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "current-script"
+            },
+            "access": "script"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "capacity"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "type-script"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "capacity"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "type-script"
+          }
+        ],
+        "lifecycle_ops": [],
+        "process_ops": [
+          "exec"
+        ]
+      },
+      "control_proof_records": 34,
+      "mapped_proof_records": 41,
+      "mapped_failure_proofs": 7,
+      "failure_abi": {
+        "schema": "cellscript-failure-abi-v1",
+        "assignments": [
+          {
+            "module": "rgbpp::btc_time_lock",
+            "declaration": "ReleaseError",
+            "variant": "OutputCellMismatch",
+            "exit": 64
+          }
+        ]
+      },
+      "checker_accepted": true,
+      "strict_issues": 0
+    }
+  },
+  "samples": [
+    {
+      "name": "time-lock",
+      "entry": "time-lock",
+      "pairs": 15,
+      "accepted": 5,
+      "rejected": 10,
+      "before_exit_differences": 5,
+      "after_exit_differences": 0,
+      "unannotated_replay_sha256": "126ccefb4cf4847d2aa9556a1ad0b667088486fe93bd9bede32b8ac546d50f38",
+      "candidate_replay_sha256": "5308e1960ab2bd7229db0f7bd7c3e31400acafc6be3211be965871a769bead49",
+      "upstream": {
+        "elf_sha256": "712daaae92287fa04c7aa7c4ffadc3597a06a575e9694d5a4716b9cb6cc0adb6",
+        "elf_bytes": 140544,
+        "code_cell_shannons": 14060500000000,
+        "accepted_cycles": 5414313,
+        "rejected_cycles": 2280450,
+        "peak_stack_bytes": 6912,
+        "max_touched_bytes": 692224
+      },
+      "control": {
+        "elf_sha256": "013560ad4417119d173bf1044f64fee3ada8c4a04c66a895b7f25cb424374912",
+        "elf_bytes": 7064,
+        "code_cell_shannons": 712500000000,
+        "accepted_cycles": 5920474,
+        "rejected_cycles": 2460946,
+        "peak_stack_bytes": 4544,
+        "max_touched_bytes": 20480
+      },
+      "mapped": {
+        "elf_sha256": "68b4da46f3d07ea11556967b1477c032f473d6fd29c4b16b9eddfbaf3b6d4086",
+        "elf_bytes": 7064,
+        "code_cell_shannons": 712500000000,
+        "accepted_cycles": 5920474,
+        "rejected_cycles": 2460946,
+        "peak_stack_bytes": 4544,
+        "max_touched_bytes": 20480
+      }
+    }
+  ]
+}
