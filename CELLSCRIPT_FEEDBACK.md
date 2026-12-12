@@ -12,6 +12,10 @@ A downstream Rust consumer enabling only `vm-runner` with default features disab
 
 See the [unfiled issue candidate and minimal reproducer](https://github.com/CellScript-Labs/cellscript-ickb/blob/main/docs/ISSUE_NATIVE_FEATURES.md). Test the supported library feature combinations in isolation and gate CLI-only imports consistently. The same build configuration is used by all ten initial projects.
 
+### Compiler follow-up · 2026-12-12
+
+The failure remains reproducible on this repository's compiler pin. Local compiler change `af72b53ec` separates the CLI from the native library and adds a standalone VM feature check. A separate Rust consumer with default features disabled compiled with `vm-runner` alone and could reference the compiled ProtocolBundle checker. The native feature matrix and the host build of the WASM feature passed. Recheck at a published revision before retiring the compatibility entry.
+
 ## Exit compatibility inventory · Medium · Open
 
 Run `./scripts/check.sh` with compiler `1f465296` and the pinned dependencies. Inspect the [paired observations](docs/time-lock.json) for the [translated entry](time-lock/src/main.cell). For example, `OtherLock` returns 64 upstream and 5 in the translation. A client using the upstream numeric error table would need a stable way to distinguish these failures. All 15 verdicts agree, but 5 of 10 rejections have different numbers. The five different exits are in the output checks. The Rust inclusion verifier can return its own codes.
@@ -25,3 +29,7 @@ Rows below are one-based positions in the paired array. Only differing exits are
 | 9 | `LowerCapacity` | 64 | 5 |
 | 10 | `ChangedType` | 64 | 5 |
 | 11 | `SecondWrong` | 64 | 5 |
+
+## Dynamic EXEC follow-up · 2026-12-12
+
+Local compiler change `79b5b531c` renders `CellDep#$position` in the obligation and ProofPlan. The legacy numeric projection stays zero. A separate VM-only consumer compiled `time-lock` with fail-closed code generation denied, validated each result and checked the strict proof report. All selected ELF bytes matched the pinned compiler. The change affects review metadata and can change verification identities. The issue remains open on the public pin.
