@@ -1,5 +1,7 @@
 # RGB++ in CellScript
 
+**[0.40 signed deployment](research/current/)** — Both SDKs reconstruct two signed proof releases across the Bitcoin time and RGB++ fixtures. The child proof verifier remains external.
+
 [Native reimplementation and interoperability](docs/NATIVE.md) · New deployments prioritize equivalent authority, business outcomes and asset flows. Existing clients and Cells retain their protocol-specific requirements.
 
 **[Signed time Lock releases in both ProtocolBundle modes](research/mixed-bundle/)** · Two release layouts reproduced byte for byte on two local deployments. Bitcoin verification retains its pinned external code.

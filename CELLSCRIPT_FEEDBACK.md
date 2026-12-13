@@ -69,3 +69,7 @@ The [shared issue candidate](https://github.com/CellScript-Labs/cellscript-cobui
 Reassign the locked capacity in a valid release. Keep the mismatch on the parent side of the process boundary and retain the negative case for an absent dependency.
 
 **Performance and maintenance.** The byte length, cycles in both outcome classes, peak stack and touched bytes match the control. The executable hash changes. A deployment must still bind the new identity. Keep the byte-length and cycle comparison in regression coverage. Use the [commands and raw data](research/failure-abi/README.md) to repeat the comparison. The ordinary build cannot run the development comparison until its compiler is available independently.
+
+## 0.40 deployment identity · high migration impact
+
+Reproduce with [the signed replay](research/current/) at `b52e7e278`. The previous signed records bind a different executable. Keep their deployment identities and issue fresh signatures for the new deployment. The signed Witness vectors remain [85, 1470, 0] and [85, 1294] bytes. Both modes reject stale commitments for every slot. The first vector retains its empty trailing slot. The replay uses the existing failure mapping for mismatches in the parent Lock.

@@ -1,0 +1,113 @@
+[
+  {
+    "architect": "independent",
+    "bytes": 2305,
+    "compiler_artifacts": 1,
+    "developer": "compiled-source",
+    "members": [
+      [
+        "input",
+        1
+      ],
+      [
+        "input",
+        2
+      ]
+    ],
+    "recipe": {
+      "actions": {
+        "genuine_btc_time": {
+          "entry": {
+            "entry": {
+              "kind": "lock",
+              "name": "unlock"
+            },
+            "location": "input",
+            "port": "in1",
+            "script": {
+              "args": "0x7d00000010000000590000005d00000049000000100000003000000031000000709f3fda12f561cfacf92273c57a98fede188a3f1a59b1f888d113f9cce086490014000000ff8a424027609a6ffd9f5ebc65565bcc7e37ef3b06000000fa0a625bea380de53baef9cff17b8de588a42e73e0eea6a36c4e4ee552e35d8a",
+              "code_hash": "0x32e1c417ff62b80c71aa41abcd8191bd0e7e5a26d97406d88a721b20888632aa",
+              "hash_type": "data2"
+            },
+            "script_role": "lock"
+          },
+          "inputs": [
+            "in0",
+            "in1",
+            "in2"
+          ],
+          "outputs": [
+            "out0",
+            "out1",
+            "out2"
+          ]
+        }
+      },
+      "roots": [
+        "genuine_btc_time"
+      ]
+    },
+    "sha256": "2d67f951917b8557c97c2667f8f96085c175e367da6a05bc692e566a1e43d133",
+    "stale_commitments_rejected_per_mode": 3,
+    "step": "genuine_btc_time",
+    "transaction": "0x17d5ae7d2ff0fdfdcd5ba66abcb156a75a87a0a3def88eb4f8c5bddd864bcd44",
+    "witness_bytes": [
+      85,
+      1470,
+      0
+    ],
+    "wrong_script_rejected": true
+  },
+  {
+    "architect": "independent",
+    "bytes": 1961,
+    "compiler_artifacts": 1,
+    "developer": "compiled-source",
+    "members": [
+      [
+        "input",
+        1
+      ]
+    ],
+    "recipe": {
+      "actions": {
+        "genuine_rgbpp": {
+          "entry": {
+            "entry": {
+              "kind": "lock",
+              "name": "unlock"
+            },
+            "location": "input",
+            "port": "in1",
+            "script": {
+              "args": "0x7d00000010000000590000005d00000049000000100000003000000031000000709f3fda12f561cfacf92273c57a98fede188a3f1a59b1f888d113f9cce08649001400000046b4b8bedff25a0c00b5cb97a80731ebbca8635700000000406079b52fae48030d49e4ff75f0b7c84f550ab431d3e67633117e63787985e2",
+              "code_hash": "0x32e1c417ff62b80c71aa41abcd8191bd0e7e5a26d97406d88a721b20888632aa",
+              "hash_type": "data2"
+            },
+            "script_role": "lock"
+          },
+          "inputs": [
+            "in0",
+            "in1"
+          ],
+          "outputs": [
+            "out0",
+            "out1"
+          ]
+        }
+      },
+      "roots": [
+        "genuine_rgbpp"
+      ]
+    },
+    "sha256": "97972232c5de1aac5189bcb7deeef43c43e02edd9e20f6d98cf22f470a3d69fe",
+    "stale_commitments_rejected_per_mode": 2,
+    "step": "genuine_rgbpp",
+    "transaction": "0xd02bebbf7b079a03f763f985d9ce15cb54086dadd5c51dd6e89af4f466dd129a",
+    "witness_bytes": [
+      85,
+      1294
+    ],
+    "wrong_script_rejected": true
+  }
+]
