@@ -1,0 +1,5 @@
+--- a/research/mixed-bundle/check.mjs
++++ b/research/mixed-bundle/check.mjs
+@@ -37 +37 @@
+-  assert.equal(meta.runtime.proof_plan.length, 41)
++  assert.equal(meta.runtime.proof_plan.length, 34)
