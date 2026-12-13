@@ -1,0 +1,17 @@
+module rgbpp::time_unlock;
+
+// The expected receiver's Script hash is projected into a raw 32-byte witness.
+// For this predicate the transaction has a single time-locked input at index 0.
+pub action verify() {
+    let before = source::input(0);
+    let after = source::output(0);
+    require witness::size(before) == 32;
+    let receiver = Hash::from_bytes(witness::bytes32(before, 0));
+    ckb::require_cell_lock_hash(after, receiver);
+    require ckb::cell_capacity(before) == ckb::cell_capacity(after);
+    require ckb::cell_has_type(before) == ckb::cell_has_type(after);
+    if ckb::cell_has_type(before) {
+        require ckb::cell_type_hash(before) == ckb::cell_type_hash(after);
+    }
+    require ckb::cell_data_hash_field(before) == ckb::cell_data_hash_field(after);
+}

@@ -1,0 +1,25 @@
+[package]
+name = "rgbpp-time-lock"
+edition = "2027"
+cellscript_version = "=0.33.0-alpha.2"
+version = "0.1.0"
+entry = "src/main.cell"
+
+[dependencies]
+
+[build]
+target = "riscv64-elf"
+target_profile = "ckb"
+
+[[deploy.ckb.trusted_external_verifiers]]
+schema = "cellscript-trusted-external-verifier-v1"
+name = "time-lock-proof"
+scope = "lock:unlock"
+operation = "exec"
+adapter = "u8-args-v1"
+code_hash = "6ce78c24c083d69722c5b38009d29dfc8046453baa554505f5fb1080cf069742"
+hash_type = "data"
+source_identity = "verifier/Cargo.lock and rgbpp-core 0c30420bab9e3ce3b7008bcac3cf254adc20df42"
+applicability = "Only the Bitcoin proof, config and witness of the executing BTC time Lock"
+trust_basis = "Pinned external Rust verifier with genuine Bitcoin transaction proof fixtures"
+guarantees = ["Load deployment config and BTCTimeUnlock and check inclusion using the pinned Bitcoin SPV verifier"]

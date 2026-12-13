@@ -1,5 +1,9 @@
 # CellScript feedback · RGB++
 
+## Authoring v16 · Migration evidence
+
+All 2 selected entries retained their ELF and EffectFacts digests. Rebuild the package interface, typed evidence and scheduling sidecars together. See the [pinned comparison and reproduction](research/authoring-v16/README.md). The scheduler now requires instance binding. Preserve the historical compiler pin when replaying earlier evidence.
+
 ## Proof and wallet placement · High · Verified boundary
 
 Run [the two-mode replay](research/mixed-bundle/) at `c4a998a86`. The 1,470 and 1,294 byte proof tables remain at 1 while the sponsor signs at 0. In the two-asset case a zero-byte slot remains at 2. Reconstruct the original proof and check its recorded digest before assigning any packing commitment. Both modes reject five stale commitments per run. The mock client under Type ID and external proof delegate stay explicit.
