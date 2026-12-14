@@ -1,5 +1,9 @@
 # CellScript feedback · RGB++
 
+## Default build at [246a0694](compiler.rev)
+
+15 paired numeric exits match, including 10 rejections. See the [VM measurements and replay](docs/DEFAULT.md). Keep the proof at its original witness index and include the external program when comparing group cost. The local snapshot supplies no evidence about live client synchronisation.
+
 ## Authoring v16 · Migration evidence
 
 All 2 selected entries retained their ELF and EffectFacts digests. Rebuild the package interface, typed evidence and scheduling sidecars together. See the [pinned comparison and reproduction](research/authoring-v16/README.md). The scheduler now requires instance binding. Preserve the historical compiler pin when replaying earlier evidence.

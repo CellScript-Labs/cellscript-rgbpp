@@ -1,6 +1,6 @@
 # Bitcoin proof release under a time Lock
 
-Both ProtocolBundle modes reproduced two signed releases from the [first deployment](../failure-abi/signed.json) and again from a [fresh local deployment](repeat.json) on CKB 0.207.0. Each round uses its own keys, OutPoints and signatures. Compare the [first materialization](evidence.json) with the [repeat](repeat-review.json). Developer compiles the source. Architect validates the ELF and sidecars independently. Each uses its own builder and checks the executable against the deployment.
+Both ProtocolBundle modes reproduced two signed releases from the [first deployment](../../docs/signed.json) and again from a [fresh local deployment](repeat.json) on CKB 0.207.0. Each round uses its own keys, OutPoints and signatures. Compare the [first materialization](evidence.json) with the [repeat](repeat-review.json). Developer compiles the source. Architect validates the ELF and sidecars independently. Each uses its own builder and checks the executable against the deployment.
 
 | Proof vector | Time Lock inputs | Witness bytes in order | Transaction bytes |
 | --- | --- | --- | ---: |
@@ -17,13 +17,12 @@ Both modes preserved every signed byte. Each rejected 5 stale slot commitments p
 
 [Offline receipt checks](../../node/src/receipts.rs) reconstruct the transactions, check deployment identities and signatures, and validate the recorded outcomes. Fresh local execution independently exercises the node and its rejection controls. The assurance report alone cannot attest block inclusion, foreign consensus or the behavior of a trusted child. These data do not establish an end-to-end pairing between the translated SPV and RGB++ clients.
 
-### Reproduce
+## Reproduce
 
-Use the [project prerequisites](../../README.md), Node 22.18 or later and a full clone including the [baseline](../failure-abi/baseline.rev). Supply Git checkouts containing the [compiler](compiler.rev) and [SDK](sdk.rev). The development revision may be unavailable on the public remote.
+Use a full clone, Node 22.18 or newer with npm and the [project prerequisites](../../README.md#reproduce). From the repository root, run
 
-```bash
-research/mixed-bundle/replay.sh /path/to/CellScript /path/to/ckb-sdk-rust
-CKB_BIN=/path/to/ckb research/mixed-bundle/replay.sh /path/to/CellScript /path/to/ckb-sdk-rust --live
+```sh
+./research/mixed-bundle/replay.sh
 ```
 
-The first command regenerates both sets of archival projections, checks them against the saved results and verifies the receipts. The second also starts a local integration chain with the [pinned node revision](../../node/ckb.rev), verifies its new receipts and reconstructs their signed bytes in both modes. Fresh keys and costs vary. Public CI covers both saved record sets with `--records-only` and the public reference tests.
+The [default build](../../docs/DEFAULT.md) uses the [compiler](compiler.rev) and [SDK](sdk.rev) pinned here. The replay regenerates and compares the checked transactions.

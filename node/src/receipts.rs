@@ -186,7 +186,7 @@ fn verify(report: &Value) -> Result<()> {
                 signature(tx, signer, count, None)?;
                 ensure!(signature(tx, if signer == payee { sponsor } else { payee }, count, None).is_err());
             }
-            let mismatch = if translated { 5 } else { 64 };
+            let mismatch = 64;
             let checks = &a["checks"];
             ensure!(checks.as_object().context("controls")?.len() == 11 + usize::from(translated));
             for key in ["unsigned_deploy", "unsigned_lock", "unsigned_release"] {

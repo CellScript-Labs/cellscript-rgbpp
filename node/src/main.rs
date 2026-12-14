@@ -227,7 +227,7 @@ impl Trial<'_> {
             sign(&mut tx, &self.sponsor.key, 1, None)?;
             net.dry_run_rejects(&tx, label, Some("Inputs[1].Lock"), Some(&hash), Some(exit))
         };
-        let mismatch = if translated { 5 } else { 64 };
+        let mismatch = 64;
         let mut wrong = release.clone();
         wrong["outputs"][self.count]["lock"] = fund.clone();
         checks.insert("recipient".into(), reject(wrong, "wrong final recipient", mismatch)?);

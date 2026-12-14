@@ -1,5 +1,7 @@
 # Signed BTC time Lock trials
 
+> Historical study at the [earlier revision](https://github.com/CellScript-Labs/cellscript-rgbpp/blob/bc7f0f2ba6e14bd0692ff447388af4286ac1644d/docs/SIGNED_NODE.md). Use the [default measurements and signed replay](DEFAULT.md) for the current build.
+
 [Receipts](signed.json) · [driver](../node/src/main.rs) · [independent receipt checks](../node/src/receipts.rs) · [isolated VM comparison](TIME_LOCK.md)
 
 ## Scope

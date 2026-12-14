@@ -165,6 +165,7 @@ fn paired_time_lock() {
         assert_eq!(a["exit"], exit);
         eprintln!("{key} {change:?} translated");
         let b = run(translated, Some(&delegate), &fixtures[key], change, exit == 0);
+        assert_eq!(b["exit"], a["exit"], "{change:?}");
         assert_eq!(a["witnesses_sha256"], b["witnesses_sha256"]);
         assert_eq!(a["tx_bytes"].as_u64().unwrap() + 37, b["tx_bytes"]);
         rows.push(json!({"fixture":key,"case":change,"upstream":a,"cellscript":b}));

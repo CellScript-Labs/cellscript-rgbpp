@@ -43,15 +43,15 @@ fn bind_upstream_programs_ordered_inputs_and_exits() {
         assert_eq!(sample["unannotated_replay_sha256"], digest(&control));
         assert_eq!(sample["candidate_replay_sha256"], digest(&mapped));
         let data = [load(&format!("docs/{name}.json")), load(&control), load(&mapped)];
-        let [old, before, after] = data.each_ref().map(rows);
-        assert_eq!((old.len(), before.len()), (after.len(), after.len()));
+        let [current, before, after] = data.each_ref().map(rows);
+        assert_eq!((current.len(), before.len()), (after.len(), after.len()));
         assert_eq!(sample["pairs"], after.len());
         let mut changed = 0;
         let mut rejects = 0;
-        for ((h, a), b) in old.iter().zip(before).zip(after) {
+        for ((h, a), b) in current.iter().zip(before).zip(after) {
             let upstream = code(&h["upstream"]);
             let previous = code(&a["cellscript"]);
-            assert_eq!(previous, code(&h["cellscript"]));
+            assert_eq!(upstream, code(&h["cellscript"]));
             assert_eq!(previous == 0, upstream == 0);
             assert_eq!(code(&b["cellscript"]), upstream, "{name}");
             assert_eq!(identity(&b["cellscript"]), &sample["mapped"]["elf_sha256"]);
@@ -151,7 +151,10 @@ fn check_archived_file_digests_and_selected_sources() {
     let report = load(&format!("{LAB}/report.json"));
     for entry in report["entries"].as_object().unwrap().values() {
         let source = entry["source"].as_str().unwrap();
-        assert_eq!(entry["control_source"]["sha256"], digest(source));
+        let baseline = report["baseline"].as_str().unwrap();
+        let original = std::process::Command::new("git").args(["show", &format!("{baseline}:{source}")]).output().unwrap();
+        assert!(original.status.success(), "Full checkout required to verify {source} at {baseline}");
+        assert_eq!(entry["control_source"]["sha256"], hex::encode(Sha256::digest(original.stdout)));
         assert_eq!(entry["checker_accepted"], true);
         assert_eq!(entry["strict_issues"], 0);
         if !entry["failure_abi"].is_null() {

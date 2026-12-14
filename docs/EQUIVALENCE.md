@@ -1,5 +1,7 @@
 # RGB++ evidence · 2026-12-12
 
+> Historical study at the [earlier revision](https://github.com/CellScript-Labs/cellscript-rgbpp/blob/bc7f0f2ba6e14bd0692ff447388af4286ac1644d/docs/EQUIVALENCE.md). Use the [default measurements and signed replay](DEFAULT.md) for the current build.
+
 This page covers the original isolated Type predicate. See [BTC time Lock](TIME_LOCK.md) for the paired experiment.
 
 ## Reference and coverage

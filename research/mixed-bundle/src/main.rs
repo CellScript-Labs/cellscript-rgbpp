@@ -33,7 +33,7 @@ fn write(path: &Path, data: &Value) {
 }
 fn freeze(path: &Path, network: &Value, package: &str) {
     fs::create_dir_all(path.join("src")).unwrap();
-    fs::copy(format!("research/failure-abi/source/{package}/src/main.cell"), path.join("src/main.cell")).unwrap();
+    fs::copy(format!("{package}/src/main.cell"), path.join("src/main.cell")).unwrap();
     let genesis = network["genesis_hash"].as_str().unwrap();
     let manifest = fs::read_to_string(format!("{package}/Cell.toml")).unwrap();
     fs::write(
@@ -52,7 +52,7 @@ fn freeze(path: &Path, network: &Value, package: &str) {
 }
 
 fn main() {
-    let baseline: Value = serde_json::from_slice(&fs::read("research/failure-abi/signed.json").unwrap()).unwrap();
+    let baseline: Value = serde_json::from_slice(&fs::read("docs/signed.json").unwrap()).unwrap();
     let fresh = std::env::args_os().nth(1);
     let saved = if let Some(path) = &fresh {
         let row: Value = serde_json::from_slice(&fs::read(path).unwrap()).unwrap();
@@ -91,6 +91,7 @@ fn compile(work: &Path, network: &Value, receipt: &Value) -> Vec<Value> {
     let module = compile_ordinary_module(root, "dev", Default::default(), entry.clone()).unwrap();
     let independent = compile_module(root, "dev", Default::default(), entry).unwrap();
     let [elf, metadata, record, map] = independent.bundle();
+    assert_eq!(elf, fs::read(format!("target/artifacts/{package}.elf")).unwrap());
 
     assert_eq!(module.artifact(), elf);
     assert_eq!(format!("0x{}", hex::encode(Sha256::digest(elf))), saved["sha256"][code]);
@@ -195,9 +196,8 @@ fn review(work: &Path, trial: &Value, vector: &Value, network: &Value, items: &[
     let port = if location == "input" { &ins[head] } else { &outs[head] };
     let recipe = json!({"roots":[stage],"actions":{(stage):{"inputs":ins,"outputs":outs,"entry":{"entry":items[0]["entry"],"location":location,"port":port,"script_role":"lock","script":script}}}});
     let plan = serde_json::from_value::<Recipe>(recipe.clone()).unwrap().plan().unwrap();
-    let bind = |ports: &[String], cells: Vec<Value>| {
-        ports.iter().zip(cells).map(|(p, v)| (RecipeRole::new(stage, p.as_str()), v)).collect()
-    };
+    let bind =
+        |ports: &[String], cells: Vec<Value>| ports.iter().zip(cells).map(|(p, v)| (RecipeRole::new(stage, p.as_str()), v)).collect();
     let inputs = plan.bind_inputs(bind(&ins, inputs)).unwrap();
     let outputs = plan.bind_outputs(bind(&outs, outputs)).unwrap();
     let deps: Vec<_> = tx["cell_deps"]

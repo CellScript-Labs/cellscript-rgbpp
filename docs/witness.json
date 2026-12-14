@@ -1,6 +1,6 @@
 {
   "upstream": "0c30420bab9e3ce3b7008bcac3cf254adc20df42",
-  "compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "compiler": "246a0694582619ed54f2f2d2f53d1fc730713fe9",
   "files": {
     "signed.json": {
       "/trials/0/cellscript/deployment": {
@@ -17,7 +17,7 @@
             "output_type": null
           }
         ],
-        "sha256": "dfa7c8e7840dfde5e4f0a5a133dc6602df5d515d85588e63ddbfce85ddedd654"
+        "sha256": "57d999226b5b2740ca61cd310b215342ac2937530b6ab391ad48697ebc58051f"
       },
       "/trials/0/cellscript/locked": {
         "input_count": 1,
@@ -33,7 +33,7 @@
             "output_type": null
           }
         ],
-        "sha256": "fe74133b9dbda8065ea271193eaf58236dfa46289867a64cbae6e1b73bc4a77c"
+        "sha256": "1fc506bb12bdbca2bd6ed604358e3b0251718b454d8f0cee8418539f37dcd073"
       },
       "/trials/0/cellscript/released": {
         "input_count": 3,
@@ -60,7 +60,7 @@
             "kind": "empty"
           }
         ],
-        "sha256": "fe7cb9accec76bc4f5d9c838b4b53d1e84d0d2091430523eb9e32eebd987ab2c"
+        "sha256": "edb9eac90ceefb9855414a9a88337fa4140e0c9b47e2d79ffb99b9bf33d70ede"
       },
       "/trials/0/cellscript/spent": {
         "input_count": 2,
@@ -80,7 +80,7 @@
             "kind": "empty"
           }
         ],
-        "sha256": "473245754c7981399d815fff1a8073466d7afc04bddfd9db9c92f8c38d8818c7"
+        "sha256": "8910236d141cf250422b107cb29869551d1eb18f5f6f15ae1e1b363972a737c4"
       },
       "/trials/0/client": {
         "input_count": 131,
@@ -101,7 +101,7 @@
             "output_type": null
           }
         ],
-        "sha256": "0d21736f35cf396bd6422f36a42e81b0d1743f5d92981e6710e65ccb00d5cc17"
+        "sha256": "0e28d046e9c15d5753d0075a6405d9c8b05b816f53938d7f960b87b1e73bef24"
       },
       "/trials/0/original/locked": {
         "input_count": 1,
@@ -117,7 +117,7 @@
             "output_type": null
           }
         ],
-        "sha256": "3c5290b579db27ee1c2c55ddac3011a31ee58a260954f2ac1229d6e793e801de"
+        "sha256": "66fa5420a1ff784bd7130e65c7be9d957ae3d63e71fc2a2a58ad7717ed5d607d"
       },
       "/trials/0/original/released": {
         "input_count": 3,
@@ -144,7 +144,7 @@
             "kind": "empty"
           }
         ],
-        "sha256": "6b30e361c099d0162d9ff1a1b92d5e89f90cb026d60db7ecb686dac03da16707"
+        "sha256": "3d0e61d361e746d8d286e4187c7ff40c5641f2b9e8067800b9d2c5bdcc75fc77"
       },
       "/trials/0/original/spent": {
         "input_count": 2,
@@ -164,7 +164,7 @@
             "kind": "empty"
           }
         ],
-        "sha256": "41010f92269a110b4cc3f43b1b1834da75b2f2009265d7617bc51d051eb8bec9"
+        "sha256": "2c3272499c8bd48798145f1ba9224a8503697bac7d5f417d58bb1bbb9fc58be0"
       },
       "/trials/1/cellscript/deployment": {
         "input_count": 1,
@@ -180,7 +180,7 @@
             "output_type": null
           }
         ],
-        "sha256": "cfea66d8945cac2efb5688c00a58abcd0b3d39b3c1dbd11fe82ec7c96213d2c6"
+        "sha256": "d160c2721867f17c3d2ca2108d54c0c3e9e9def53f2f6a9e1797add94dc45884"
       },
       "/trials/1/cellscript/locked": {
         "input_count": 1,
@@ -196,7 +196,7 @@
             "output_type": null
           }
         ],
-        "sha256": "af1b2551fcd12bec60aa036f96f8b4321d853790cae9b920ed6fbcea98208f2d"
+        "sha256": "6009b19c5be54894a425467badc49502452cc797025b5548ffa635f41baeb05e"
       },
       "/trials/1/cellscript/released": {
         "input_count": 2,
@@ -219,7 +219,7 @@
             "output_type": null
           }
         ],
-        "sha256": "ff69af2a03835dab932a01213fe2f3adf8ef62f7be359b3696d6d7ebb03741cc"
+        "sha256": "9ac727c3d2dabb1a3865d116ccfd85aacff2465a1598393054335d33dd2e565b"
       },
       "/trials/1/cellscript/spent": {
         "input_count": 1,
@@ -235,7 +235,7 @@
             "output_type": null
           }
         ],
-        "sha256": "c99bfdbe730868fb3b8ee80744b9f9fbee07b7449cd2f4a30eca01cd9f83d7ec"
+        "sha256": "d1379b32567665b8a0ca682fac58dccf418ec775c34f789606e8c0ab28ed1c73"
       },
       "/trials/1/client": {
         "input_count": 133,
@@ -256,7 +256,7 @@
             "output_type": null
           }
         ],
-        "sha256": "b05b460a63fcd6dd1b9632a9eb1e4d9034de8a81185a653495b5138996e0b7c5"
+        "sha256": "191d3d370bb4184607c5beb2984e7dec09b70930d12d383b9ecc46022398845b"
       },
       "/trials/1/original/locked": {
         "input_count": 1,
@@ -272,7 +272,7 @@
             "output_type": null
           }
         ],
-        "sha256": "6d537301ff732a0932569ad289d21d585c2a95302c365f6d98b20bc9999ac59f"
+        "sha256": "7bb314a2959b5c35b548db578f028c0c392d7fcc5ee3a6d8ed968290e84d1069"
       },
       "/trials/1/original/released": {
         "input_count": 2,
@@ -295,7 +295,7 @@
             "output_type": null
           }
         ],
-        "sha256": "0b0e2fa82f823db021b6e3523633a9ce3ed0ecad791923a9ee6b07ea9fd47395"
+        "sha256": "4651731ceb92b1fa4e676b1371e9eb2b6704c8ed12972e1b69ced7096435cffd"
       },
       "/trials/1/original/spent": {
         "input_count": 1,
@@ -311,7 +311,7 @@
             "output_type": null
           }
         ],
-        "sha256": "6f5e8664431eb02ad9694da26124265241b3a4158875486581b229a52509ae3c"
+        "sha256": "334d935473d6bd2d743052f7b44ed4a140e7c5b8467fa633f6c00c3fa78eb2f0"
       }
     }
   }

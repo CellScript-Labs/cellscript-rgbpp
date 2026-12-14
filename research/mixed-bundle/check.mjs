@@ -7,7 +7,7 @@ const [option, repeat] = process.argv.slice(2)
 const only = option === '--records-only'
 const fresh = only ? repeat : option
 const dir = fresh ? 'target/fresh-review' : 'target/mixed-review'
-const ledger = json(fresh || 'research/failure-abi/signed.json')
+const ledger = json(fresh || 'docs/signed.json')
 const archived = json('research/mixed-bundle/evidence.json')
 const rows = fresh ? json(only ? 'research/mixed-bundle/repeat-review.json' : `${dir}/evidence.json`) : archived
 assert.equal(rows.length, 2)

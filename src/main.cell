@@ -2,7 +2,7 @@ module rgbpp::time_unlock;
 
 // The expected receiver's Script hash is projected into a raw 32-byte witness.
 // For this predicate the transaction has a single time-locked input at index 0.
-action verify() {
+pub action verify() {
     let before = source::input(0);
     let after = source::output(0);
     require witness::size(before) == 32;

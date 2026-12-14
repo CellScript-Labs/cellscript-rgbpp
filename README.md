@@ -1,5 +1,7 @@
 # RGB++ in CellScript
 
+**[0.40 default build](docs/DEFAULT.md)** · 15 paired numeric exits match, including 10 rejections. [Signed SDK replay](research/mixed-bundle/)
+
 **[0.40 signed deployment](research/current/)** — Both SDKs reconstruct two signed proof releases across the Bitcoin time and RGB++ fixtures. The child proof verifier remains external.
 
 [Native reimplementation and interoperability](docs/NATIVE.md) · New deployments prioritize equivalent authority, business outcomes and asset flows. Existing clients and Cells retain their protocol-specific requirements.
@@ -8,7 +10,7 @@
 
 **Experimental research.** BTC time Lock with 15 paired CKB-VM cases, 7 isolated predicate cases and a pinned Rust proof verifier. Do not use these artifacts to control funds.
 
-**[0.40 Failure ABI experiment](research/failure-abi/)** · 15/15 paired verdicts and numeric exits agree, including 10 rejections. The public baseline below remains pinned for independent reproduction.
+**[0.40 Failure ABI experiment](research/failure-abi/)** · 15/15 paired verdicts and numeric exits agree, including 10 rejections. The default build now uses these errors.
 
 | Reference | Identity |
 | --- | --- |
@@ -16,7 +18,7 @@
 | Original authors | RGBPlusPlus contributors, including jjy and Hanssen · [Full upstream history](https://github.com/RGBPlusPlus/rgbpp/commits/0c30420bab9e3ce3b7008bcac3cf254adc20df42) |
 | Upstream license | No repository-wide license found at this pin |
 | New implementation | [MIT](LICENSE) · [Attribution and scope](NOTICE.md) |
-| Compiler | [CellScript `1f465296`](https://github.com/CellScript-Labs/CellScript/commit/1f465296582894c0269e890a6fd05c8f9fc1e1b8), Edition 2027, authoring v14 |
+| Compiler | [CellScript `246a0694`](https://github.com/CellScript-Labs/CellScript/commit/246a0694582619ed54f2f2d2f53d1fc730713fe9), Edition 2027, authoring v16 |
 
 ## Maintainer Invitation
 
@@ -38,11 +40,13 @@ The Lock checks same-index outputs and invokes the original Bitcoin proof librar
 
 ## Reproduce
 
+Use a full Git clone and Node 22.18 or newer with npm for the signed SDK replay.
+
 On Linux x86-64, install Git, Bash, Rust via rustup, curl, xz, Clang, LLVM tools and standard build tools. The first run needs network access.
 
 ```bash
 rustup toolchain install 1.97.1 --profile minimal --target riscv64imac-unknown-none-elf
-./scripts/check.sh
+./research/mixed-bundle/replay.sh
 ```
 
 The script prepares pinned source dependencies locally and runs locked Cargo builds and tests. No sibling CellScript checkout is required. The build writes RISC-V ELF, metadata, lowering records and source maps to `target/artifacts` and passes all four to the independent checker. The replay writes `target/measurements.json` and checks it against the [recorded rows](docs/measurements.json). See [handover notes](docs/HANDOVER.md) before changing a pin.

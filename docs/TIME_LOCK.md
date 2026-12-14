@@ -1,5 +1,7 @@
 # BTC time Lock on real proof vectors
 
+> Historical study at the [earlier revision](https://github.com/CellScript-Labs/cellscript-rgbpp/blob/bc7f0f2ba6e14bd0692ff447388af4286ac1644d/docs/TIME_LOCK.md). Use the [default measurements and signed replay](DEFAULT.md) for the current build.
+
 The [reference](https://github.com/RGBPlusPlus/rgbpp/blob/0c30420bab9e3ce3b7008bcac3cf254adc20df42/contracts/btc-time-lock/src/main.rs) returns the asset to a specified CKB recipient after Bitcoin inclusion. The [CellScript Lock](../time-lock/src/main.cell) reads the serialized BTCTimeLock from the executing Script. It checks table offsets, scans the transaction for this Lock hash, compares each recipient Script byte by byte and preserves capacity, optional Type Script bytes and the data hash at the same absolute index.
 
 ## Bitcoin verification
