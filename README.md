@@ -1,5 +1,7 @@
 # RGB++ in CellScript
 
+[Signed replay on 0.40](research/checked-v17/) covers 2 entries and 57 proof records in each admission mode. Both modes passed 13 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
+
 **[0.40 default build](docs/DEFAULT.md)** · 15 paired numeric exits match, including 10 rejections. [Signed SDK replay](research/mixed-bundle/)
 
 **[0.40 signed deployment](research/current/)** — Both SDKs reconstruct two signed proof releases across the Bitcoin time and RGB++ fixtures. The child proof verifier remains external.

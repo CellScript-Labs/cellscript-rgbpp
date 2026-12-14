@@ -1,0 +1,38 @@
+[
+  {
+    "path": "src/main.cell",
+    "kind": "action",
+    "name": "verify",
+    "entry": "src_main.cell-verify",
+    "scope": "rgbpp",
+    "bytes": 2840,
+    "elf": "469211fa305a8f547def76b6cfbb9aa057aa4b42f8339ba97e1d27f09be1d3c0",
+    "effects": "8582244f7cb9d48b76073995bdfe9b8560c92ed89f3c87194c23174f6309f408",
+    "plans": 16,
+    "proof": "0397ab6978a48bb2e8cb4f99f43f7404f6b2410488797ce301061878ac197a85",
+    "selectors": "0d4a32d10a0d67e8cf6629e8eb486ecad4da2286b54fe86076f74951476cca73",
+    "tests": [
+      10,
+      0,
+      2
+    ]
+  },
+  {
+    "path": "time-lock",
+    "kind": "lock",
+    "name": "unlock",
+    "entry": "time-lock-unlock",
+    "scope": "rgbpp",
+    "bytes": 6640,
+    "elf": "d880964e33f4af4a4be811e1f8e4192ebd80c16343a04048d50ab257ddec16f1",
+    "effects": "53c6e57a515880a44da7bb6d55e1a17fd752a0dadc2c21a744e4d0b81316eb16",
+    "plans": 41,
+    "proof": "bd21c77202dba73c2be40f296d8fb9b4104ccf969b0fcacd6aff9ffe17f6c845",
+    "selectors": "1d27135f2e1c2c6ffb7ee2da1ba46cea5b9cbcd87e6d3b053a1e857ff23085cd",
+    "tests": [
+      3,
+      0,
+      9
+    ]
+  }
+]
