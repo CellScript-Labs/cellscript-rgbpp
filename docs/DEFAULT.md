@@ -1,38 +1,53 @@
 # Default build and signed replay
 
-The [compiler pin](https://github.com/CellScript-Labs/CellScript/commit/246a0694582619ed54f2f2d2f53d1fc730713fe9) uses Edition 2027, authoring v16.
-15 paired numeric exits match, including 10 rejections. The time Lock checks recipient outputs and delegates Bitcoin inclusion to an external verifier. The BTC time and RGB++ examples use fixed client snapshots. Both signed releases were repeated on a second local deployment. Live synchronisation and the separate RGB++ commitment Lock remain outside this study.
+The [v17 compiler](../compiler.rev) produces both Locks and the standalone predicate.
+The [time Lock](time-lock.json) agrees on 18 numerical exits (5 successful).
+Two signed releases use fixed client snapshots on a local node. The
+[transfer Lock](transfer.json) agrees on 24 numerical exits (2 successful)
+using a [regtest proof](../fixtures/transfer.json) in CKB-VM.
 
-| Corpus | Program | Pairs | Accepted | Group cycles | Tx bytes | ELF B | CKB | Stack B | Touched B |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [time-lock](time-lock.json) | Rust | 15 | 5 | 7,694,763 | 26,619 | 140,544 | 140,605 | 6,912 | 692,224 |
-| [time-lock](time-lock.json) | CellScript | 15 | 5 | 8,381,420 | 27,174 | 7,064 | 7,125 | 3,376 | 16,384 |
+| Program | Scope | Cycles total / max | Tx B total / max | Witness vector B total / max | Payload B total / max | Instructions total / max | ECALL total / max | Peak stack B | Peak touched B | ELF B | Code CKB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| time-lock | Rust | 7,875,270 / 1,122,307 | 32,067 / 2,024 | 25,003 / 1,490 | 24,763 / 1,470 | 4,797,805 / 739,331 | 275 / 25 | 6,912 | 692,224 | 140,544 | 140,605 |
+| time-lock | CellScript + verifier | 8,383,496 / 1,223,574 | 32,733 / 2,061 | 25,003 / 1,490 | 24,763 / 1,470 | 4,735,703 / 744,121 | 526 / 55 | 6,736 | 684,032 | 139,352 | 139,474 |
+| transfer | Rust | 5,579,903 / 447,312 | 25,382 / 1,347 | 12,774 / 634 | 12,478 / 614 | 2,725,085 / 252,074 | 379 / 24 | 5,712 | 1,249,280 | 179,792 | 179,853 |
+| transfer | CellScript + verifier | 7,724,801 / 546,780 | 26,270 / 1,384 | 12,774 / 634 | 12,478 / 614 | 2,789,701 / 257,146 | 991 / 51 | 4,912 | 724,992 | 184,664 | 184,786 |
 
-Each program runs once per fixture. Cycles and serialized transaction
-bytes are sums. The rows include rejected cases. Code dependency changes
-can change transaction length. Stack and touched guest page bytes are
-observed maxima for the initial program. Code Cell capacity assumes the
-recorded deployment layout. Include separate verifier dependencies when
-estimating the total capacity. Group cycles include any executed verifier.
-The JSON rows retain individual observations.
+Totals include rejects. Each maximum is per transaction, except for stack
+and touched memory, which take the largest single VM generation. Code size
+and occupied capacity include both images for each translated deployment.
+The extra CellDep costs 37 serialized bytes per transaction. The paired
+Witness vectors have identical digests. The missing-verifier controls and
+seven standalone predicate cases are outside these totals.
+
+## Transfer verification
+
+The parent checks the 36-byte seal, resolves a direct or indexed witness,
+reads Bitcoin inputs and checks coverage of typed Cells. It passes two
+decisions to the pinned proof engine, which applies them in protocol order
+relative to configuration, SPV and version checks. The engine handles the
+Bitcoin parser, normalized commitment and successor constraints. It relies on
+the parent for those decisions and must never be installed as a standalone
+Lock. The suite checks the engine hash against compiler metadata. Its internal
+semantics remain an external obligation.
 
 ## Reproduce
 
-Start with a full Git clone, the [project toolchain](../README.md#reproduce)
-and Node 22.18 or newer with npm. From the repository root, run
+Use the toolchain in the [README](../README.md#reproduce) and run these
+commands at the repository root for the default CKB-VM suite.
 
-```sh
-./research/mixed-bundle/replay.sh
-```
+~~~sh
+./scripts/reference.sh
+cargo run --locked
+cargo test --locked --test replay --test witness --test failure_abi_evidence
+~~~
 
-This includes the paired VM suite and [offline node replay](signed.json).
-The [signed review](../research/mixed-bundle/) checks transaction bytes
-through the generated Developer and Architect builders. The two modes
-share the same [compiler revision](../compiler.rev) and use the
-[pinned SDK](../research/mixed-bundle/sdk.rev).
+To mine a separate transaction, run [export-transfer.sh](../scripts/export-transfer.sh)
+after the reference build. It runs the original non-mock test on a disposable
+archive. Random script identities change the resulting fixture. The command
+leaves the recorded sample intact.
 
-The selected deployment identities are part of these fixtures. Any ELF
-change requires fresh dependency resolution and signature review.
-The [earlier project](https://github.com/CellScript-Labs/cellscript-rgbpp/tree/bc7f0f2ba6e14bd0692ff447388af4286ac1644d)
-preserves its original artifacts and measurements. No production
-equivalence or mainnet deployment is claimed.
+The [signed node evidence](signed.json) covers the time Lock. The earlier
+[mixed SDK study](../research/mixed-bundle/) used its own deployment images.
+Live synchronization and mainnet deployment remain outside this study.
+No production equivalence is claimed.

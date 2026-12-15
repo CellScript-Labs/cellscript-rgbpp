@@ -44,7 +44,14 @@ fn bind_upstream_programs_ordered_inputs_and_exits() {
         assert_eq!(sample["candidate_replay_sha256"], digest(&mapped));
         let data = [load(&format!("docs/{name}.json")), load(&control), load(&mapped)];
         let [current, before, after] = data.each_ref().map(rows);
-        assert_eq!((current.len(), before.len()), (after.len(), after.len()));
+        assert_eq!(before.len(), after.len());
+        let (current, extra) = current.split_at(after.len());
+        assert_eq!(extra.len(), 3);
+        for (row, (case, exit)) in extra.iter().zip([("BadTable", -1), ("BadEmbedded", -1), ("MissingOutput", 1)]) {
+            assert_eq!(row["case"], case);
+            assert_eq!(code(&row["upstream"]), exit);
+            assert_eq!(code(&row["cellscript"]), exit);
+        }
         assert_eq!(sample["pairs"], after.len());
         let mut changed = 0;
         let mut rejects = 0;
@@ -64,7 +71,18 @@ fn bind_upstream_programs_ordered_inputs_and_exits() {
 
                 row
             };
-            assert_eq!(stable(h.clone()), stable(a.clone()));
+            // Compare the original fields exactly. The extended trace also records
+            // payload/vector lengths and stepped instruction/syscall counts.
+            let mut observed = stable(h.clone());
+            let vm = &mut observed["upstream"]["generations"][0];
+            for field in ["instructions", "ecalls"] {
+                assert!(vm.as_object_mut().unwrap().remove(field).unwrap().as_u64().unwrap() > 0);
+            }
+            let arm = observed["upstream"].as_object_mut().unwrap();
+            let packed = arm.remove("witness_vector_bytes").unwrap().as_u64().unwrap();
+            let raw = arm.remove("witness_payload_bytes").unwrap().as_u64().unwrap();
+            assert!(packed > raw);
+            assert_eq!(observed, stable(a.clone()));
             assert_eq!(stable(a.clone()), stable(b.clone()));
             changed += usize::from(previous != upstream);
             rejects += usize::from(upstream != 0);

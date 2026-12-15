@@ -157,3 +157,6 @@ fn scenarios() -> Vec<Case> {
 
 #[path = "support/time_lock.rs"]
 mod time_lock;
+
+#[path = "support/transfer.rs"]
+mod transfer;

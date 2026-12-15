@@ -35,6 +35,9 @@ enum Change {
     WrongTxid,
     MissingUnlock,
     NoDelegate,
+    BadTable,
+    BadEmbedded,
+    MissingOutput,
 }
 
 fn run(elf: &[u8], delegate: Option<&[u8]>, vector: &Value, case: Change, accept: bool) -> Value {
@@ -59,7 +62,13 @@ fn run(elf: &[u8], delegate: Option<&[u8]>, vector: &Value, case: Change, accept
     if case == WrongTxid {
         txid[0] ^= 1;
     }
-    let args = table(&[owner.as_slice().to_vec(), word(vector["confirmations"].as_u64().unwrap() as usize), txid]);
+    let mut args = table(&[owner.as_slice().to_vec(), word(vector["confirmations"].as_u64().unwrap() as usize), txid]);
+    if case == BadTable {
+        args[4] ^= 1;
+    }
+    if case == BadEmbedded {
+        args[16 + 4] ^= 1;
+    }
     let lock = ctx.build_script_with_hash_type(&code, ScriptHashType::Data2, Bytes::from(args)).unwrap();
     let proof = table(&[bytes(&read("proof"))]);
     let witness = packed::WitnessArgs::new_builder().lock((case != MissingUnlock).then(|| Bytes::from(proof)).pack()).build();
@@ -99,6 +108,9 @@ fn run(elf: &[u8], delegate: Option<&[u8]>, vector: &Value, case: Change, accept
             .output_data(data_out.pack())
             .witness(raw.pack());
     }
+    if case == MissingOutput {
+        builder = builder.set_outputs(vec![]).set_outputs_data(vec![]);
+    }
     let tx = builder.build();
     let max = 100_000_000;
     let result = ctx.verify_tx(&tx, max);
@@ -106,8 +118,19 @@ fn run(elf: &[u8], delegate: Option<&[u8]>, vector: &Value, case: Change, accept
     let trace = cost_trace::measure(&ctx, &tx, &lock, ScriptGroupType::Lock, max);
     assert_eq!(trace.status, "measured", "{:?}", trace.unavailable_reason);
     assert_eq!(trace.exit_code == Some(0), accept);
-    let delegated =
-        delegate.is_some() && !matches!(case, OtherLock | ChangedData | LowerCapacity | ChangedType | SecondWrong | NoDelegate);
+    let delegated = delegate.is_some()
+        && !matches!(
+            case,
+            OtherLock
+                | ChangedData
+                | LowerCapacity
+                | ChangedType
+                | SecondWrong
+                | NoDelegate
+                | BadTable
+                | BadEmbedded
+                | MissingOutput
+        );
     assert_eq!(trace.vms.len(), if delegated { 2 } else { 1 });
     let mut generations = vec![];
     for (i, vm) in trace.vms.iter().enumerate() {
@@ -115,9 +138,12 @@ fn run(elf: &[u8], delegate: Option<&[u8]>, vector: &Value, case: Change, accept
         assert_eq!(vm.program_sha256, hex::encode(Sha256::digest(program)));
         assert_eq!(vm.generation, i as u64);
         generations.push(json!({"sha256":vm.program_sha256,"elf_bytes":program.len(),
-            "code_cell_shannons":(program.len() as u64+61)*100_000_000,"stack_bytes":vm.observed_stack_bytes,"touched_bytes":vm.touched_guest_page_bytes}));
+            "code_cell_shannons":(program.len() as u64+61)*100_000_000,"stack_bytes":vm.observed_stack_bytes,"touched_bytes":vm.touched_guest_page_bytes,
+            "instructions":vm.instructions.values().sum::<u64>(), "ecalls":vm.syscalls.values().sum::<u64>()}));
     }
     json!({"exit":trace.exit_code,"group_cycles":trace.authoritative_cycles,"generations":generations,
+        "witness_vector_bytes":tx.data().witnesses().as_slice().len(),
+        "witness_payload_bytes":tx.data().witnesses().into_iter().map(|w|w.raw_data().len()).sum::<usize>(),
         "witnesses_sha256":hex::encode(Sha256::digest(tx.data().witnesses().as_slice())),
         "script_hash":hex::encode(lock.calc_script_hash().as_slice()),"tx_bytes":tx.data().as_slice().len()})
 }
@@ -127,7 +153,11 @@ fn paired_time_lock() {
     use Change::*;
     let compiled = cellscript::compile_path_with_executable_surface_policy(
         "time-lock",
-        cellscript::CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() },
+        cellscript::CompileOptions {
+            target: Some("riscv64-elf".into()),
+            target_profile: Some("ckb".into()),
+            ..Default::default()
+        },
         Some(cellscript::CompileEntryScope::Lock("unlock".into())),
         cellscript::ExecutableSurfacePolicy::DenyFailClosed,
     )
@@ -159,6 +189,9 @@ fn paired_time_lock() {
         (time, NoConfig, 16),
         (time, WrongTxid, 34),
         (time, MissingUnlock, 2),
+        (time, BadTable, -1),
+        (time, BadEmbedded, -1),
+        (time, MissingOutput, 1),
     ] {
         eprintln!("{key} {change:?} original");
         let a = run(&original, None, &fixtures[key], change, exit == 0);

@@ -1,0 +1,25 @@
+[package]
+name = "rgbpp-transfer-lock"
+edition = "2027"
+cellscript_version = "=0.33.0-alpha.2"
+version = "0.1.0"
+entry = "src/main.cell"
+
+[dependencies]
+
+[build]
+target = "riscv64-elf"
+target_profile = "ckb"
+
+[[deploy.ckb.trusted_external_verifiers]]
+schema = "cellscript-trusted-external-verifier-v1"
+name = "transfer-proof"
+scope = "lock:unlock"
+operation = "exec"
+adapter = "u8-args-v1"
+code_hash = "c7e5f6ca5375f70796fe9a7a84363ddda8ea98375dca404e2a83b02508b3ec66"
+hash_type = "data"
+source_identity = "verifier/Cargo.lock and rgbpp-core 0c30420bab9e3ce3b7008bcac3cf254adc20df42"
+applicability = "Only a transfer Lock authenticating its own Bitcoin spend and output commitment"
+trust_basis = "Pinned transfer proof ELF with non-mock regtest inclusion, commitment and successor tests"
+guarantees = ["Authenticate the transaction and its normalized commitment, bind successor seals and enforce the parent decisions in protocol order"]

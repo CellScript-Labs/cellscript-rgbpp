@@ -1,0 +1,16 @@
+version = 5
+schema = "cellscript-lock-v0.30-single-package-coordinate-v1"
+resolver_model = "single-package-coordinate-v1"
+
+[package]
+edition = "2027"
+name = "rgbpp-transfer-lock"
+version = "0.1.0"
+source_hash = "afb40c605981a4cff86bb3836ec3d2bee1f0db115a4067a04cf4b5cec5982bf3"
+compiler_requirement = "=0.33.0-alpha.2"
+resolver_compiler_version = "0.33.0-alpha.2"
+
+[root]
+manifest_digest = "sha256:eec21bc2ecb30bdcd2e96f5dab12df4b220cf0f2a76b51618c6e0e22fd38e841"
+
+[dependencies]

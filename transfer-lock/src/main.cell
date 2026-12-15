@@ -1,0 +1,168 @@
+// SPDX-License-Identifier: MIT
+module rgbpp::transfer;
+
+error TransferError {
+    BadRgbppLock = 49,
+}
+
+use cellscript::checked_bytes::lock_covers;
+
+struct ScriptHeader has fixed, serializable {
+    size: u32, code: u32, kind: u32, args: u32, hash: Hash, hash_type: u8, length: u32,
+}
+
+struct Seal has fixed, serializable {
+    index: u32, txid: Hash,
+}
+
+struct UnlockHeader has fixed, serializable {
+    size: u32, version_pos: u32, extra_pos: u32, tx_pos: u32, proof_pos: u32,
+    version_lo: u8, version_hi: u8, inputs: u8, outputs: u8,
+}
+
+const ARGS: u64 = encoded_size::<ScriptHeader>();
+const LOCK: u64 = 20;
+const HEADER: u64 = encoded_size::<UnlockHeader>();
+
+// Single nonzero argv bytes. The proof process parses the original transaction
+// before reporting a seal mismatch and checks inclusion before coverage.
+const YES: u64 = 89;
+const NO: u64 = 78;
+const VERSION: u64 = 86;
+const EMPTY: u64 = 69;
+const MALFORMED: u64 = 77;
+
+struct Decision has fixed, serializable {
+    seal: u64,
+    coverage: u64,
+}
+
+fn invalid() -> Decision {
+    return new Decision { seal: MALFORMED, coverage: MALFORMED, };
+}
+
+fn coverage(w: SourceView) -> u64 {
+    if witness::view_at::<UnlockHeader>(w, LOCK).version_lo != 0
+        || witness::view_at::<UnlockHeader>(w, LOCK).version_hi != 0 { return VERSION; }
+    let inputs = witness::view_at::<UnlockHeader>(w, LOCK).inputs as u64;
+    let outputs = witness::view_at::<UnlockHeader>(w, LOCK).outputs as u64;
+    if inputs == 0 || outputs == 0 { return EMPTY; }
+    let n = ckb::cell_count(source::input(0));
+    let mut i = inputs;
+    while i < n {
+        if ckb::cell_has_type(source::input(i)) { return NO; }
+        i += 1;
+    }
+    let m = ckb::cell_count(source::output(0));
+    let mut j = outputs;
+    while j < m {
+        if ckb::cell_has_type(source::output(j)) { return NO; }
+        j += 1;
+    }
+    return YES;
+}
+
+// Bitcoin CompactSize. Zero width denotes an incomplete or non-minimal value.
+// Only advance over payloads inside the witnessed transaction, never the proof.
+struct Compact has fixed, serializable { width: u64, value: u64, }
+
+fn compact(w: SourceView, at: u64, end: u64) -> Compact {
+    if at < end {
+        let tag = witness::byte(w, at);
+        if tag < 253 { return new Compact { width: 1, value: tag, }; }
+        if tag == 253 && end - at >= 3 {
+            let value = witness::byte(w, at + 1) + 256 * witness::byte(w, at + 2);
+            if value >= 253 { return new Compact { width: 3, value: value, }; }
+        }
+        if tag == 254 && end - at >= 5 {
+            let value = witness::u32_le(w, at + 1);
+            if value > 65535 { return new Compact { width: 5, value: value, }; }
+        }
+        if tag == 255 && end - at >= 9 {
+            let value = witness::u64_le(w, at + 1);
+            if value > 4294967295 { return new Compact { width: 9, value: value, }; }
+        }
+    }
+    return new Compact { width: 0, value: 0, };
+}
+
+fn matches_seal(w: SourceView, pos: u64) -> bool {
+    let first = source::group_input(0);
+    let txid = witness::bytes32(w, pos);
+    for i in 0..32 {
+        if ckb::cell_lock_u8(first, ARGS + 4 + i) != txid[i] as u64 { return false; }
+    }
+    for i in 0..4 {
+        if ckb::cell_lock_u8(first, ARGS + i) != witness::byte(w, pos + 32 + i) { return false; }
+    }
+    return true;
+}
+
+fn opens_seal(w: SourceView, start: u64, end: u64) -> u64 {
+    let count = compact(w, start + 4, end);
+    if count.width == 0 { return MALFORMED; }
+    let mut pos = start + 4 + count.width;
+    let mut i: u64 = 0;
+    while i < count.value {
+        if pos + encoded_size::<Seal>() > end { return MALFORMED; }
+        if matches_seal(w, pos) { return YES; }
+        pos += encoded_size::<Seal>();
+        let script = compact(w, pos, end);
+        if script.width == 0 || script.value > end - pos - script.width { return MALFORMED; }
+        pos += script.width + script.value + 4;
+        if pos > end { return MALFORMED; }
+        i += 1;
+    }
+    return NO;
+}
+
+fn inspect(w: SourceView) -> Decision {
+    if !lock_covers(w, HEADER + 8) { return invalid(); }
+    let width = witness::u32_le(w, 16);
+    if witness::view_at::<UnlockHeader>(w, LOCK).size as u64 != width
+        || witness::view_at::<UnlockHeader>(w, LOCK).version_pos as u64 != 20
+        || witness::view_at::<UnlockHeader>(w, LOCK).extra_pos as u64 != 22
+        || witness::view_at::<UnlockHeader>(w, LOCK).tx_pos as u64 != HEADER { return invalid(); }
+    let proof = witness::view_at::<UnlockHeader>(w, LOCK).proof_pos as u64;
+    if proof < HEADER + 4 || proof + 4 > width { return invalid(); }
+    if witness::u32_le(w, LOCK + HEADER) != proof - HEADER - 4
+        || witness::u32_le(w, LOCK + proof) != width - proof - 4 { return invalid(); }
+    return new Decision {
+        seal: opens_seal(w, LOCK + HEADER + 4, LOCK + proof),
+        coverage: coverage(w),
+    };
+}
+
+// A four-byte lock field points to an absolute input witness. Follow once.
+fn decisions() -> Decision {
+    let identity = ckb::current_script_hash();
+    let n = ckb::cell_count(source::input(0));
+    let slots = witness::count();
+    for i in 0..n {
+        if ckb::cell_lock_hash(source::input(i)) == identity {
+            if i >= slots { return invalid(); }
+            let w = source::input_view(i);
+            if !lock_covers(w, 4) { return invalid(); }
+            if witness::u32_le(w, 16) != 4 { return inspect(w); }
+            let next = witness::u32_le(w, LOCK);
+            if next >= slots { return invalid(); }
+            return inspect(source::input_view(next));
+        }
+    }
+    return invalid();
+}
+
+pub lock unlock() {
+    require ckb::cell_lock_size(source::group_input(0)) == ARGS + encoded_size::<Seal>()
+        else TransferError::BadRgbppLock;
+    let record = decisions();
+    let verifier = Hash::from_bytes(b"\xc7\xe5\xf6\xca\x53\x75\xf7\x07\x96\xfe\x9a\x7a\x84\x36\x3d\xdd\xa8\xea\x98\x37\x5d\xca\x40\x4e\x2a\x83\xb0\x25\x08\xb3\xec\x66");
+    let deps = ckb::cell_count(source::cell_dep(0));
+    for i in 0..deps {
+        if ckb::cell_data_hash_field(source::cell_dep(i)) == verifier {
+            ckb::trusted_exec_cell_dep_u8_args(i, Hash::from_bytes(b"\xc7\xe5\xf6\xca\x53\x75\xf7\x07\x96\xfe\x9a\x7a\x84\x36\x3d\xdd\xa8\xea\x98\x37\x5d\xca\x40\x4e\x2a\x83\xb0\x25\x08\xb3\xec\x66"), 2, record.seal, record.coverage, 0, 0);
+            require false;
+        }
+    }
+    false
+}

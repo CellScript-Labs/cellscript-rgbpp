@@ -1,8 +1,8 @@
 # RGB++ in CellScript
 
-[Signed replay on 0.40](research/checked-v17/) covers 2 entries and 57 proof records in each admission mode. Both modes passed 13 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
+[Earlier two-entry signed replay on 0.40](research/checked-v17/) covers 2 entries and 57 proof records in each admission mode. Both modes passed 13 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
 
-**[0.40 default build](docs/DEFAULT.md)** · 15 paired numeric exits match, including 10 rejections. [Signed SDK replay](research/mixed-bundle/)
+**[0.40 default build](docs/DEFAULT.md)** · 42 paired numeric exits match, including 35 rejections. [Signed SDK replay](research/mixed-bundle/)
 
 **[0.40 signed deployment](research/current/)** — Both SDKs reconstruct two signed proof releases across the Bitcoin time and RGB++ fixtures. The child proof verifier remains external.
 
@@ -10,7 +10,7 @@
 
 **[Signed time Lock releases in both ProtocolBundle modes](research/mixed-bundle/)** · Two release layouts reproduced byte for byte on two local deployments. Bitcoin verification retains its pinned external code.
 
-**Experimental research.** BTC time Lock with 15 paired CKB-VM cases, 7 isolated predicate cases and a pinned Rust proof verifier. Do not use these artifacts to control funds.
+**Experimental research.** 18 BTC time Lock pairs, 24 RGB++ transfer Lock pairs and 7 isolated predicate cases. Each Lock pins a separate Rust verifier. Do not use these artifacts to control funds.
 
 **[0.40 Failure ABI experiment](research/failure-abi/)** · 15/15 paired verdicts and numeric exits agree, including 10 rejections. The default build now uses these errors.
 
@@ -20,7 +20,7 @@
 | Original authors | RGBPlusPlus contributors, including jjy and Hanssen · [Full upstream history](https://github.com/RGBPlusPlus/rgbpp/commits/0c30420bab9e3ce3b7008bcac3cf254adc20df42) |
 | Upstream license | No repository-wide license found at this pin |
 | New implementation | [MIT](LICENSE) · [Attribution and scope](NOTICE.md) |
-| Compiler | [CellScript `246a0694`](https://github.com/CellScript-Labs/CellScript/commit/246a0694582619ed54f2f2d2f53d1fc730713fe9), Edition 2027, authoring v16 |
+| Compiler | [CellScript `ff66ab05`](https://github.com/CellScript-Labs/CellScript/commit/ff66ab053e07440c522b0b68929be8cb2570d69d), Edition 2027, authoring v17 |
 
 ## Maintainer Invitation
 
@@ -38,7 +38,9 @@ Until such an arrangement is established, this repository remains an independent
 
 [BTC time Lock](time-lock/src/main.cell) · [Proof delegation](verifier/src/main.rs) · [Paired results and boundaries](docs/TIME_LOCK.md) · [Predicate study](docs/EQUIVALENCE.md) · [Feedback](CELLSCRIPT_FEEDBACK.md)
 
-The Lock checks same-index outputs and invokes the original Bitcoin proof library. The [signed node trials](docs/SIGNED_NODE.md) also bind two fixed client snapshots to native Type IDs and verify the final recipient spends. Live client synchronization and the separate RGB++ commitment Lock remain open.
+The Lock checks same-index outputs and invokes the original Bitcoin proof library. The [signed node trials](docs/SIGNED_NODE.md) also bind two fixed client snapshots to native Type IDs and verify the final recipient spends. Live client synchronization remains outside these fixtures.
+
+The [transfer Lock](transfer-lock/src/main.cell) checks the predecessor seal and asset coverage. The [proof engine](verifier/src/bin/transfer.rs) verifies the Bitcoin proof and normalized commitment. The [paired transfer ledger](docs/transfer.json) uses a mined regtest transaction in CKB-VM. The signed node trials cover the time Lock.
 
 ## Reproduce
 

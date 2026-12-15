@@ -1,14 +1,30 @@
 module rgbpp::btc_time_lock;
 
 error ReleaseError {
+    InvalidLock = -1,
+    MissingOutput = 1,
     OutputCellMismatch = 64,
 }
+
+struct ScriptHeader has fixed, serializable {
+    size: u32, code: u32, kind: u32, args: u32, hash: Hash, hash_type: u8, length: u32,
+}
+
+struct TimeTail has fixed, serializable {
+    after: u32,
+    txid: Hash,
+}
+
+const ARGS: u64 = encoded_size::<ScriptHeader>();
+const TABLE_BYTES: u64 = 4 * encoded_size::<u32>();
+const TAIL: u64 = encoded_size::<TimeTail>();
+const RECIPIENT: u64 = ARGS + TABLE_BYTES;
 
 // Embedded Script followed by after (u32) and Bitcoin txid (32 bytes).
 fn word(offset: u64) -> u64 {
     let mut x: u64 = 0;
     for i in 0..4 {
-        x = x * 256 + ckb::cell_lock_u8(source::group_input(0), 53 + offset + 3 - i);
+        x = x * 256 + ckb::cell_lock_u8(source::group_input(0), ARGS + offset + 3 - i);
     }
     return x;
 }
@@ -16,22 +32,29 @@ fn word(offset: u64) -> u64 {
 pub lock unlock() {
     let first = source::group_input(0);
     let total = ckb::cell_lock_size(first);
-    require total >= 158;
-    require word(0) == total - 53;
-    require word(4) == 16;
-    require word(8) == total - 89;
-    require word(12) == total - 85;
-    let recipient_size = total - 105;
+    require total >= RECIPIENT + ARGS + TAIL else ReleaseError::InvalidLock;
+    require word(0) == total - ARGS else ReleaseError::InvalidLock;
+    require word(4) == TABLE_BYTES else ReleaseError::InvalidLock;
+    require word(8) == total - ARGS - TAIL else ReleaseError::InvalidLock;
+    require word(12) == total - ARGS - encoded_size::<Hash>() else ReleaseError::InvalidLock;
+    let recipient_size = total - RECIPIENT - TAIL;
+    require word(TABLE_BYTES) == recipient_size else ReleaseError::InvalidLock;
+    require word(TABLE_BYTES + 4) == 16 else ReleaseError::InvalidLock;
+    require word(TABLE_BYTES + 8) == 48 else ReleaseError::InvalidLock;
+    require word(TABLE_BYTES + 12) == 49 else ReleaseError::InvalidLock;
+    require word(TABLE_BYTES + ARGS - 4) == recipient_size - ARGS else ReleaseError::InvalidLock;
 
     let current = ckb::current_script_hash();
     let inputs = ckb::cell_count(source::input(0));
+    let outputs = ckb::cell_count(source::output(0));
     for index in 0..inputs {
         let before = source::input(index);
         if ckb::cell_lock_hash(before) == current {
+            require index < outputs else ReleaseError::MissingOutput;
             let after = source::output(index);
             require ckb::cell_lock_size(after) == recipient_size else ReleaseError::OutputCellMismatch;
             for i in 0..recipient_size {
-                require ckb::cell_lock_u8(first, 69 + i) == ckb::cell_lock_u8(after, i) else ReleaseError::OutputCellMismatch;
+                require ckb::cell_lock_u8(first, RECIPIENT + i) == ckb::cell_lock_u8(after, i) else ReleaseError::OutputCellMismatch;
             }
             require ckb::cell_capacity(after) == ckb::cell_capacity(before) else ReleaseError::OutputCellMismatch;
             require ckb::cell_has_type(before) == ckb::cell_has_type(after) else ReleaseError::OutputCellMismatch;

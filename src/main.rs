@@ -5,13 +5,14 @@ use sha2::{Digest, Sha256};
 use std::fs;
 
 fn main() {
-    for name in ["main", "time-lock"] {
+    for name in ["main", "time-lock", "transfer-lock"] {
         let src = format!("src/{name}.cell");
         let file = Utf8Path::new("target/artifacts").join(format!("{name}.elf"));
-        let opts = CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() };
-        let program = if name == "time-lock" {
+        let opts =
+            CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() };
+        let program = if name != "main" {
             cellscript::compile_path_with_executable_surface_policy(
-                "time-lock",
+                name,
                 opts,
                 Some(cellscript::CompileEntryScope::Lock("unlock".into())),
                 cellscript::ExecutableSurfacePolicy::DenyFailClosed,
@@ -41,8 +42,6 @@ fn main() {
             program.metadata.runtime.proof_plan.len(),
             strict.issue_count
         );
-        for issue in strict.issues {
-            println!("  {issue:?}");
-        }
+        assert_eq!(strict.issue_count, 0, "{name}: {:?}", strict.issues);
     }
 }
